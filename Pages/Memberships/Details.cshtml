@@ -1,0 +1,43 @@
+@page
+@model DetailsModel
+@{ ViewData["Title"] = "Подробнее"; }
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8">
+            <div class="card shadow rounded-4 border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="mb-0 fw-bold text-uppercase">@Model.Membership!.Name</h2>
+                        <span class="badge bg-secondary rounded-pill">ID: @Model.Membership.Id</span>
+                    </div>
+                    
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-bold"><i class="bi bi-tag me-2"></i>Категория:</span> 
+                            <span>@Model.Membership.Category</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-bold"><i class="bi bi-currency-exchange me-2"></i>Цена:</span> 
+                            <span class="text-danger fw-bold fs-5">@Model.Membership.Price руб.</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-bold"><i class="bi bi-check2-square me-2"></i>Доступен:</span>
+                            @if (Model.Membership.IsAvailable)
+                            {
+                                <span class="badge bg-success rounded-pill">Да</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger rounded-pill">Нет</span>
+                            }
+                        </li>
+                    </ul>
+                    <a asp-page="./Index" class="btn btn-outline-secondary rounded-pill px-4">
+                        <i class="bi bi-arrow-left me-1"></i> Назад к списку
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

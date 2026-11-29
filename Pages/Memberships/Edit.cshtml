@@ -1,0 +1,50 @@
+@page
+@model EditModel
+@{ ViewData["Title"] = "Редактировать"; }
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow rounded-4 border-0">
+                <div class="card-body p-4">
+                    <h2 class="mb-4 fw-bold"><i class="bi bi-pencil-square text-warning me-2"></i>Редактирование</h2>
+                    <form method="post">
+                        <input type="hidden" asp-for="Membership.Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="Membership.Name" class="form-label fw-bold">Название</label>
+                            <input asp-for="Membership.Name" class="form-control" />
+                            <span asp-validation-for="Membership.Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Membership.Category" class="form-label fw-bold">Категория</label>
+                            <input asp-for="Membership.Category" class="form-control" />
+                            <span asp-validation-for="Membership.Category" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Membership.Price" class="form-label fw-bold">Цена (руб.)</label>
+                            <input asp-for="Membership.Price" class="form-control" type="number" step="0.01" />
+                            <span asp-validation-for="Membership.Price" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-check mb-4">
+                            <input asp-for="Membership.IsAvailable" class="form-check-input" />
+                            <label asp-for="Membership.IsAvailable" class="form-check-label">Доступен для покупки</label>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-warning px-4 text-dark"><i class="bi bi-save me-1"></i>Сохранить</button>
+                            <a asp-page="./Index" class="btn btn-outline-secondary px-4">Отмена</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
